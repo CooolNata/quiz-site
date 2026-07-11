@@ -1,0 +1,6 @@
+# Конфигурация деплоя на Netlify
+[build]
+  # Статический сайт лежит в подпапке quiz-site
+  publish = "quiz-site"
+  # Serverless-функции — в netlify/functions
+  functions = "netlify/functions"

@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Студия разработки сайтов — рассчитайте стоимость за 1 минуту</title>
+  <meta name="description" content="Ответьте на 6 вопросов и получите предварительный расчёт стоимости разработки вашего сайта. Бесплатно, без обязательств." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ============================================================
+       ШАПКА
+  ============================================================= -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#hero" class="logo" data-scroll>
+        <span class="logo-mark" aria-hidden="true"></span>
+        <span class="logo-text">Ремесло<span class="logo-dot">.</span></span>
+      </a>
+      <nav class="site-nav" aria-label="Основная навигация">
+        <a href="#benefits" data-scroll>Что получите</a>
+        <a href="#process" data-scroll>Этапы</a>
+        <a href="#portfolio" data-scroll>Проекты</a>
+        <a href="#faq" data-scroll>Вопросы</a>
+      </nav>
+      <a href="#quiz" class="btn btn-ghost header-cta" data-scroll data-start-quiz>Рассчитать</a>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ============================================================
+         1. ПЕРВЫЙ ЭКРАН (HERO)
+         Заголовок по центру, крупный, абстрактная SVG-графика за текстом
+    ============================================================= -->
+    <section class="hero" id="hero">
+      <!-- Абстрактная фоновая графика: сетка + линии + точки (веб-разработка) -->
+      <div class="hero-bg" aria-hidden="true">
+        <svg class="hero-grid" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+              <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#16161a" stroke-width="0.5" opacity="0.06" />
+            </pattern>
+            <radialGradient id="fade" cx="50%" cy="45%" r="60%">
+              <stop offset="0%" stop-color="#fafafa" stop-opacity="0" />
+              <stop offset="80%" stop-color="#fafafa" stop-opacity="0.85" />
+              <stop offset="100%" stop-color="#fafafa" stop-opacity="1" />
+            </radialGradient>
+          </defs>
+          <rect width="1200" height="700" fill="url(#grid)" />
+          <!-- Абстрактные линии-соединения -->
+          <g class="hero-lines" stroke="#5b5bf5" stroke-width="1.2" fill="none" opacity="0.5">
+            <path d="M120 180 L360 320 L300 520" />
+            <path d="M1080 140 L840 300 L920 500" />
+            <path d="M360 320 L840 300" opacity="0.35" />
+          </g>
+          <!-- Точки-узлы -->
+          <g class="hero-dots" fill="#5b5bf5">
+            <circle cx="120" cy="180" r="5" />
+            <circle cx="360" cy="320" r="7" />
+            <circle cx="300" cy="520" r="5" />
+            <circle cx="840" cy="300" r="7" />
+            <circle cx="1080" cy="140" r="5" />
+            <circle cx="920" cy="500" r="5" />
+          </g>
+          <circle cx="640" cy="240" r="4" fill="#22c55e" class="hero-accent-dot" />
+          <rect width="1200" height="700" fill="url(#fade)" />
+        </svg>
+      </div>
+
+      <div class="container hero-inner">
+        <span class="hero-eyebrow">Студия веб-разработки</span>
+        <h1 class="hero-title">Узнайте стоимость<br />вашего сайта<br /><span class="accent">за 1 минуту</span></h1>
+        <p class="hero-price">Сайт под ключ — <span class="hero-price-value">от 3 000 ₽</span></p>
+        <p class="hero-sub">Ответьте на несколько вопросов и получите предварительный расчёт стоимости разработки</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary btn-lg" data-start-quiz>Рассчитать стоимость</button>
+          <p class="hero-note">6 вопросов · бесплатно · без обязательств</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         2. КВИЗ
+         Экраны генерируются в script.js внутри #quiz-stage
+    ============================================================= -->
+    <section class="quiz-section" id="quiz">
+      <div class="container">
+        <div class="quiz-card" id="quiz-card">
+
+          <!-- Верхняя панель: прогресс -->
+          <div class="quiz-head" id="quiz-head">
+            <div class="quiz-progress-row">
+              <span class="quiz-step-label" id="quiz-step-label">Шаг 1 из 6</span>
+              <span class="quiz-step-percent" id="quiz-step-percent">0%</span>
+            </div>
+            <div class="quiz-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <div class="quiz-progress-bar" id="quiz-progress-bar"></div>
+            </div>
+          </div>
+
+          <!-- Сцена вопросов (сюда рендерятся шаги) -->
+          <div class="quiz-stage" id="quiz-stage"><!-- динамический контент --></div>
+
+          <!-- Навигация квиза (на мобильном становится sticky снизу) -->
+          <div class="quiz-nav" id="quiz-nav">
+            <button class="btn btn-ghost" id="quiz-prev" type="button">Назад</button>
+            <button class="btn btn-primary" id="quiz-next" type="button">Далее</button>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         5a. ЧТО ВЫ ПОЛУЧИТЕ (разновысокие карточки, masonry)
+    ============================================================= -->
+    <section class="section benefits" id="benefits">
+      <div class="container">
+        <header class="section-head">
+          <span class="section-tag">Преимущества</span>
+          <h2 class="section-title">Что вы получите</h2>
+        </header>
+
+        <div class="masonry">
+          <article class="bcard bcard-tall">
+            <span class="bcard-num">01</span>
+            <h3>Индивидуальный дизайн</h3>
+            <p>Никаких шаблонов. Разрабатываем визуал под вашу задачу, аудиторию и характер бренда — так, чтобы сайт запоминался.</p>
+          </article>
+          <article class="bcard">
+            <span class="bcard-num">02</span>
+            <h3>Адаптация под мобильные</h3>
+            <p>Сайт одинаково аккуратно выглядит на телефоне, планшете и компьютере.</p>
+          </article>
+          <article class="bcard bcard-accent">
+            <span class="bcard-num">03</span>
+            <h3>Быстрая загрузка</h3>
+            <p>Оптимизируем изображения и код, чтобы страницы открывались за доли секунды.</p>
+          </article>
+          <article class="bcard">
+            <span class="bcard-num">04</span>
+            <h3>Базовая SEO-настройка</h3>
+            <p>Заголовки, мета-теги и структура — чтобы сайт находили в поиске.</p>
+          </article>
+          <article class="bcard bcard-tall">
+            <span class="bcard-num">05</span>
+            <h3>Подключение аналитики</h3>
+            <p>Настроим Яндекс.Метрику или Google Analytics — вы будете видеть, откуда приходят посетители и что они делают на сайте.</p>
+          </article>
+          <article class="bcard">
+            <span class="bcard-num">06</span>
+            <h3>Помощь после запуска</h3>
+            <p>Не бросаем проект: поддержим и подскажем в первые недели работы.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         5b. ЭТАПЫ РАБОТЫ (горизонтальный таймлайн с точками)
+    ============================================================= -->
+    <section class="section process" id="process">
+      <div class="container">
+        <header class="section-head">
+          <span class="section-tag">Процесс</span>
+          <h2 class="section-title">Этапы работы</h2>
+        </header>
+
+        <ol class="timeline" aria-label="Этапы работы над проектом">
+          <li class="timeline-item">
+            <span class="timeline-dot"></span>
+            <span class="timeline-step">Этап 1</span>
+            <h3>Обсуждение задачи</h3>
+            <p>Погружаемся в ваш бизнес и цели сайта.</p>
+          </li>
+          <li class="timeline-item">
+            <span class="timeline-dot"></span>
+            <span class="timeline-step">Этап 2</span>
+            <h3>Прототип и дизайн</h3>
+            <p>Собираем структуру и рисуем макеты.</p>
+          </li>
+          <li class="timeline-item">
+            <span class="timeline-dot"></span>
+            <span class="timeline-step">Этап 3</span>
+            <h3>Разработка</h3>
+            <p>Верстаем и программируем функции.</p>
+          </li>
+          <li class="timeline-item">
+            <span class="timeline-dot"></span>
+            <span class="timeline-step">Этап 4</span>
+            <h3>Тестирование</h3>
+            <p>Проверяем на всех устройствах.</p>
+          </li>
+          <li class="timeline-item">
+            <span class="timeline-dot"></span>
+            <span class="timeline-step">Этап 5</span>
+            <h3>Запуск сайта</h3>
+            <p>Публикуем и передаём вам проект.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         5c. ПРИМЕРЫ ПРОЕКТОВ (асимметричная сетка, одна карта крупнее)
+    ============================================================= -->
+    <section class="section portfolio" id="portfolio">
+      <div class="container">
+        <header class="section-head">
+          <span class="section-tag">Работы</span>
+          <h2 class="section-title">Примеры проектов</h2>
+        </header>
+
+        <div class="portfolio-grid">
+          <article class="pcard pcard-feature" style="--pc:#5b5bf5">
+            <div class="pcard-visual" aria-hidden="true">
+              <span class="pcard-emoji">☕</span>
+            </div>
+            <div class="pcard-body">
+              <span class="pcard-type">Лендинг · HoReCa</span>
+              <h3>Сайт кофейни</h3>
+              <p>Атмосферный одностраничник с меню, картой и онлайн-бронированием столика.</p>
+            </div>
+          </article>
+
+          <article class="pcard" style="--pc:#22c55e">
+            <div class="pcard-visual" aria-hidden="true">
+              <span class="pcard-emoji">🐾</span>
+            </div>
+            <div class="pcard-body">
+              <span class="pcard-type">Сайт услуг · Медицина</span>
+              <h3>Ветеринарная клиника</h3>
+              <p>Онлайн-запись к врачу и каталог услуг.</p>
+            </div>
+          </article>
+
+          <article class="pcard" style="--pc:#f59e0b">
+            <div class="pcard-visual" aria-hidden="true">
+              <span class="pcard-emoji">💅</span>
+            </div>
+            <div class="pcard-body">
+              <span class="pcard-type">Многостраничный · Бьюти</span>
+              <h3>Салон красоты</h3>
+              <p>Портфолio мастеров и запись онлайн.</p>
+            </div>
+          </article>
+
+          <article class="pcard pcard-wide" style="--pc:#0ea5e9">
+            <div class="pcard-visual" aria-hidden="true">
+              <span class="pcard-emoji">🏗️</span>
+            </div>
+            <div class="pcard-body">
+              <span class="pcard-type">Корпоративный · Строительство</span>
+              <h3>Строительная компания</h3>
+              <p>Каталог объектов, калькулятор сметы и форма заявки на просчёт проекта.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         5d. ОТЗЫВЫ
+    ============================================================= -->
+    <section class="section reviews">
+      <div class="container">
+        <header class="section-head">
+          <span class="section-tag">Отзывы</span>
+          <h2 class="section-title">Что говорят клиенты</h2>
+        </header>
+
+        <div class="reviews-grid">
+          <figure class="review">
+            <blockquote>Долго не решались заказывать сайт — думали, дорого и сложно. В итоге всё прошло спокойно: показывали макеты на каждом шаге, правки вносили быстро. Заявки с сайта пошли уже в первую неделю.</blockquote>
+            <figcaption>
+              <span class="review-name">Марина К.</span>
+              <span class="review-role">кофейня, Казань</span>
+            </figcaption>
+          </figure>
+
+          <figure class="review">
+            <blockquote>Нужен был не просто красивый сайт, а рабочий инструмент с онлайн-записью. Разобрались в специфике клиники, ничего лишнего не навязывали. Администраторам стало заметно проще.</blockquote>
+            <figcaption>
+              <span class="review-name">Дмитрий Р.</span>
+              <span class="review-role">ветклиника, Самара</span>
+            </figcaption>
+          </figure>
+
+          <figure class="review">
+            <blockquote>Понравилось, что сразу честно назвали вилку по цене и срокам, а не тянули. По деньгам вышло как договаривались. Сайт сама обновляю через админку — оказалось не страшно.</blockquote>
+            <figcaption>
+              <span class="review-name">Ольга В.</span>
+              <span class="review-role">салон красоты, Москва</span>
+            </figcaption>
+          </figure>
+
+          <figure class="review">
+            <blockquote>Заказывали корпоративный сайт с каталогом объектов. Отдельно порадовал калькулятор — клиенты теперь сами прикидывают бюджет до звонка. Поддержка после запуска реально работает.</blockquote>
+            <figcaption>
+              <span class="review-name">Артём С.</span>
+              <span class="review-role">строительная компания, Екатеринбург</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         5e. FAQ (аккордеон)
+    ============================================================= -->
+    <section class="section faq" id="faq">
+      <div class="container container-narrow">
+        <header class="section-head">
+          <span class="section-tag">Вопросы</span>
+          <h2 class="section-title">Частые вопросы</h2>
+        </header>
+
+        <div class="accordion" id="accordion">
+          <div class="acc-item">
+            <button class="acc-trigger" type="button" aria-expanded="false">
+              <span>Сколько времени занимает разработка?</span>
+              <span class="acc-icon" aria-hidden="true"></span>
+            </button>
+            <div class="acc-panel">
+              <p>Лендинг — от 5–7 дней, многостраничный или корпоративный сайт — 2–4 недели, интернет-магазин — от месяца. Точный срок зависит от объёма и сложности функций, и мы всегда согласовываем его до старта.</p>
+            </div>
+          </div>
+
+          <div class="acc-item">
+            <button class="acc-trigger" type="button" aria-expanded="false">
+              <span>Можно ли потом самостоятельно менять текст?</span>
+              <span class="acc-icon" aria-hidden="true"></span>
+            </button>
+            <div class="acc-panel">
+              <p>Да. Мы можем подключить систему управления (CMS), через которую вы будете менять тексты, фотографии и цены без нашего участия. Если самостоятельное редактирование не нужно — сделаем проще и дешевле.</p>
+            </div>
+          </div>
+
+          <div class="acc-item">
+            <button class="acc-trigger" type="button" aria-expanded="false">
+              <span>Поможете ли вы с доменом и хостингом?</span>
+              <span class="acc-icon" aria-hidden="true"></span>
+            </button>
+            <div class="acc-panel">
+              <p>Конечно. Подберём и зарегистрируем домен, настроим хостинг и почту, а также объясним, как всё устроено, чтобы вы не зависели от одного подрядчика.</p>
+            </div>
+          </div>
+
+          <div class="acc-item">
+            <button class="acc-trigger" type="button" aria-expanded="false">
+              <span>Работаете ли вы с клиентами из других стран?</span>
+              <span class="acc-icon" aria-hidden="true"></span>
+            </button>
+            <div class="acc-panel">
+              <p>Да, работаем удалённо с клиентами из любой страны. Общаемся в мессенджерах и по видеосвязи, документы и оплату оформляем в удобном для вас формате.</p>
+            </div>
+          </div>
+
+          <div class="acc-item">
+            <button class="acc-trigger" type="button" aria-expanded="false">
+              <span>Можно ли заказать только дизайн?</span>
+              <span class="acc-icon" aria-hidden="true"></span>
+            </button>
+            <div class="acc-panel">
+              <p>Да. Мы можем разработать только дизайн-макеты в Figma — с ними вы сможете обратиться к любым разработчикам. Но чаще выгоднее заказать дизайн и разработку вместе.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================================
+       ПОДВАЛ
+  ============================================================= -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="logo-text">Ремесло<span class="logo-dot">.</span></span>
+        <p>Студия разработки сайтов под ключ. Дизайн, вёрстка, запуск и поддержка.</p>
+      </div>
+      <div class="footer-cta">
+        <button class="btn btn-primary" data-start-quiz>Рассчитать стоимость</button>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 Студия «Ремесло»</span>
+      <span>Демо-проект для портфолио</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
